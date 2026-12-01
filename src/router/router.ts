@@ -1,13 +1,16 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
+import { authMiddleware } from "../middleware/auth.js";
 import { UsersController } from "../routes/users.js";
-
 const usersController = new UsersController();
-const usersRouter = Router();
+const usersRouter = Router();  
+usersRouter.use(authMiddleware);
+
 
 usersRouter.get("/usuarios", (req: Request, res: Response) => {
   return res.send(usersController.getAll());
-});   
+});    
+
 
 usersRouter.post('/create' ,   ( req: Request, res : Response) =>{
       try {
@@ -19,9 +22,7 @@ usersRouter.post('/create' ,   ( req: Request, res : Response) =>{
       } finally {
             console.log('pasando aparte de todo')
       }
-
 })  
-
 usersRouter.delete ('/delete',   ( req: Request, res:Response) =>{
 
           try {
