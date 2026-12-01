@@ -23,7 +23,10 @@ export class UsersController {
   CreateAdd(dto: any) {
     console.log(dto) 
     return dto
-
+  } 
+  DeleteZone () {
+    console.log('se tiene que pasar el datos ')  
+    return {    }
   }
 
 }

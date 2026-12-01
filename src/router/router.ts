@@ -20,5 +20,21 @@ usersRouter.post('/create' ,   ( req: Request, res : Response) =>{
             console.log('pasando aparte de todo')
       }
 
-})
+})  
+
+usersRouter.delete ('/delete',   ( req: Request, res:Response) =>{
+
+          try {
+              let datos =   usersController.DeleteZone()  
+              return datos
+          } catch (err) {
+              if ( err  instanceof Error)  {
+                    return err.message
+              }
+              return  'Error de datos'
+           } finally {
+              console.log('pasar de todas manneas')
+
+          }
+}  )
 export default usersRouter;
