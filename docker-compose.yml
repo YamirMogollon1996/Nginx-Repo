@@ -5,15 +5,14 @@ services:
     working_dir : /app 
     volumes:
       - .:/app  
-    command: sh -c npm install && npm run build && npm start
+    command: sh -c "npm install && npm run build && npm start"
     ports:
       - "3008:3008"
-
   mysql:
     image: mysql:8
     environment:
       MYSQL_ROOT_PASSWORD: admin
-      
+
   nginx:
     image: nginx:latest
     ports:

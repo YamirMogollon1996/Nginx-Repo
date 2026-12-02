@@ -39,7 +39,6 @@ export class Factura {
       }
     }
   }
-
   get subtotal(): number {
     return this.roundCurrency(
       this.detalles.reduce(
