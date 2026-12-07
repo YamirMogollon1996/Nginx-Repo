@@ -47,8 +47,7 @@ export class Factura {
         0,
       ),
     );
-  }
-
+  } 
   get impuesto(): number {
     return this.roundCurrency(
       this.detalles.reduce((total, detalle) => {
@@ -64,7 +63,8 @@ export class Factura {
 
   get total(): number {
     return this.roundCurrency(this.subtotal + this.impuesto);
-  }
+  } 
+  
 
   private roundCurrency(amount: number): number {
     return Math.round((amount + Number.EPSILON) * 100) / 100;

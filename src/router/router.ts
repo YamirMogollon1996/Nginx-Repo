@@ -5,13 +5,12 @@ import { UsersController } from "../routes/users.js";
 const usersController = new UsersController();
 const usersRouter = Router();  
 usersRouter.use(authMiddleware);
-
-
+usersRouter.get('/' , (req:Request ,  res:Response)=>{
+  return res.send({msg:'dentro de la Api'})
+})
 usersRouter.get("/usuarios", (req: Request, res: Response) => {
   return res.send(usersController.getAll());
 });    
-
-
 usersRouter.post('/create' ,   ( req: Request, res : Response) =>{
       try {
           let datos =  usersController.CreateAdd ( req.body) 
